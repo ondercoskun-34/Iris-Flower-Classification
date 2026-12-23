@@ -37,7 +37,13 @@ MultinomialNB and KNeighborsClassifier achieved perfect classification on the 30
 
 ## Application
 
+![Iris Flower Classification](prediction.png)
+
 The interactive Streamlit application predicts iris species based on four floral measurements.
+
+## Live Application
+
+[Launch Botanical AI](https://iris-flower-classification-onder.streamlit.app)
 
 ## Installation
 
