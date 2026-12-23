@@ -2,8 +2,8 @@
 import streamlit as st  # Web uygulaması
 import pandas as pd  # Veri işleme
 import pickle  # Eğitilmiş modeli yükleme
-import base64  # Arka plan görselini kodlama
-from pathlib import Path  # Dosya kontrolü
+import base64  # Arka plan fotoğrafını kodlama
+from pathlib import Path  # Dosya yollarını yönetme
 
 # Sayfa ayarları
 st.set_page_config(
@@ -12,7 +12,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# Proje klasörü
+# Proje klasörünü belirle
 base_dir = Path(__file__).resolve().parent
 
 # Eğitilmiş modeli yükle
@@ -21,7 +21,7 @@ def load_model():
     with open(base_dir / "iris_model.pkl", "rb") as file:
         return pickle.load(file)
 
-model = load_model()
+model = load_model()  # Modeli kullanıma hazırla
 
 # Arka plan fotoğrafını yükle
 image_path = base_dir / "iris_background.jpg"
@@ -95,6 +95,18 @@ st.markdown("""
 h1, h2, h3 {
     color: #214e35 !important;
     font-weight: 800 !important;
+}
+
+/* Bölüm başlıkları */
+.section-title {
+    background: rgba(250, 255, 243, 0.95);
+    color: #245b39;
+    border: 2px solid #b4d697;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 15px 0;
 }
 
 /* Model başarı kartları */
@@ -179,7 +191,7 @@ h1, h2, h3 {
     transform: translateY(-3px);
 }
 
-/* Sekmeler */
+/* Uygulama sekmeleri */
 .stTabs [data-baseweb="tab-list"] {
     gap: 10px;
     background: #e6f2d9;
@@ -192,14 +204,17 @@ h1, h2, h3 {
     border-radius: 14px;
     padding: 12px 18px;
     min-height: 55px;
-    font-weight: 800;
-    color: #315b35;
     flex: 1;
+}
+
+.stTabs [data-baseweb="tab"] p {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #315b35 !important;
 }
 
 .stTabs [aria-selected="true"] {
     background: #438b49 !important;
-    color: white !important;
 }
 
 .stTabs [aria-selected="true"] p {
@@ -219,12 +234,37 @@ h1, h2, h3 {
     margin-bottom: 25px;
 }
 
+.result-icon {
+    font-size: 65px;
+}
+
+.result-label {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.result-species {
+    font-size: 42px;
+    font-weight: 900;
+    font-style: italic;
+    margin-top: 12px;
+    color: white;
+}
+
+.result-description {
+    font-size: 16px;
+    margin-top: 12px;
+    color: #efffe5;
+}
+
 /* Tür olasılık kartları */
 .probability-card {
-    background: rgba(250, 255, 243, 0.96);
+    background: rgba(250, 255, 243, 0.97);
     border: 2px solid #b4d697;
     border-radius: 20px;
-    padding: 20px;
+    padding: 22px;
     margin-bottom: 14px;
     box-shadow: 0 5px 15px #315b2520;
 }
@@ -246,14 +286,14 @@ h1, h2, h3 {
 .probability-value {
     background: #dcefc7;
     color: #285b37;
-    padding: 8px 18px;
+    padding: 10px 20px;
     border-radius: 14px;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 900;
 }
 
 .progress-background {
-    height: 24px;
+    height: 26px;
     background: #dcebcf;
     border-radius: 20px;
     overflow: hidden;
@@ -265,9 +305,9 @@ h1, h2, h3 {
     border-radius: 20px;
 }
 
-/* Proje açıklama alanı */
+/* Proje açıklaması */
 .about-card {
-    background: rgba(250, 255, 243, 0.96);
+    background: rgba(250, 255, 243, 0.97);
     border: 2px solid #b4d697;
     padding: 25px;
     border-radius: 22px;
@@ -295,14 +335,10 @@ unsafe_allow_html=True)
 # Ana başlık
 st.markdown("""
 <div class="hero">
-    <div style="font-size:55px;">🌿</div>
-    <div class="hero-title">BOTANICAL AI</div>
-    <div class="hero-subtitle">
-        Iris Flower Species Classification
-    </div>
-    <div class="tag">
-        BIOLOGY × MACHINE LEARNING
-    </div>
+<div style="font-size:55px;">🌿</div>
+<div class="hero-title">BOTANICAL AI</div>
+<div class="hero-subtitle">Iris Flower Species Classification</div>
+<div class="tag">BIOLOGY × MACHINE LEARNING</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -321,11 +357,16 @@ tab1, tab2, tab3 = st.tabs([
     "🌱 About"
 ])
 
-# TÜR TAHMİNİ
+# ==========================================
+# 1. TÜR TAHMİNİ
+# ==========================================
+
 with tab1:
 
-    st.subheader("🌿 Floral Measurements")
-    st.caption("Enter the botanical measurements in centimeters.")
+    st.markdown(
+        '<div class="section-title">🌿 Floral Measurements</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2 = st.columns(2)
 
@@ -369,7 +410,7 @@ with tab1:
             format="%.2f"
         )  # Taç yaprak genişliği
 
-    # Tahmin butonunu tam ortala
+    # Tahmin butonunu ortala
     left, center, right = st.columns([1, 2, 1])
 
     with center:
@@ -381,82 +422,67 @@ with tab1:
     if predict:
 
         # Modelin beklediği giriş verisini oluştur
-        x = pd.DataFrame(
-            [[sepal_length, sepal_width,
-              petal_length, petal_width]],
-            columns=model.feature_names_in_
-        )
+        x = pd.DataFrame({
+            "sepal_length": [sepal_length],
+            "sepal_width": [sepal_width],
+            "petal_length": [petal_length],
+            "petal_width": [petal_width]
+        })
 
-        prediction = model.predict(x)[0]  # Tür tahmini
+        x = x[model.feature_names_in_]  # Sütun sırasını koru
 
-        probabilities = model.predict_proba(x)[0]  # Tür olasılıkları
+        prediction = model.predict(x)[0]  # Türü tahmin et
+
+        probabilities = model.predict_proba(x)[0]  # Tür olasılıklarını hesapla
 
         species_name = str(prediction).replace("-", " ").capitalize()
 
-        # Ana tahmin sonucu
+        # Düzeltilmiş ana tahmin sonucu
         st.markdown(f"""
-        <div class="result">
+<div class="result">
+<div class="result-icon">🌸</div>
+<div class="result-label">IDENTIFIED SPECIES</div>
+<div class="result-species">{species_name}</div>
+<div class="result-description">Machine Learning Classification</div>
+</div>
+""", unsafe_allow_html=True)
 
-            <div style="font-size:65px;">🌸</div>
+        # Olasılık bölümü başlığı
+        st.markdown(
+            '<div class="section-title">🌱 Species Probabilities</div>',
+            unsafe_allow_html=True
+        )
 
-            <div style="font-size:16px;
-                        font-weight:700;
-                        letter-spacing:3px;">
-                IDENTIFIED SPECIES
-            </div>
-
-            <div style="font-size:42px;
-                        font-weight:900;
-                        font-style:italic;
-                        margin-top:12px;">
-                {species_name}
-            </div>
-
-            <div style="font-size:16px;margin-top:12px;">
-                Machine Learning Classification
-            </div>
-
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.subheader("🌱 Species Probabilities")
-
-        # Her tür için dolgun tahmin sonuç kartı
+        # Düzeltilmiş tür olasılık kartları
         for species, probability in zip(
             model.classes_, probabilities
         ):
 
-            name = str(species).replace("-", " ").capitalize()
-            percentage = probability * 100
+            name = str(species).replace("-", " ").capitalize()  # Tür adı
+            percentage = probability * 100  # Yüzdelik olasılık
 
             st.markdown(f"""
-            <div class="probability-card">
+<div class="probability-card">
+<div class="probability-header">
+<div class="species-name">🌸 {name}</div>
+<div class="probability-value">{percentage:.2f}%</div>
+</div>
+<div class="progress-background">
+<div class="progress-fill" style="width:{percentage}%;"></div>
+</div>
+</div>
+""", unsafe_allow_html=True)
 
-                <div class="probability-header">
+# ==========================================
+# 2. MODEL PERFORMANSI
+# ==========================================
 
-                    <div class="species-name">
-                        🌸 {name}
-                    </div>
-
-                    <div class="probability-value">
-                        {percentage:.2f}%
-                    </div>
-
-                </div>
-
-                <div class="progress-background">
-                    <div class="progress-fill"
-                         style="width:{percentage}%;">
-                    </div>
-                </div>
-
-            </div>
-            """, unsafe_allow_html=True)
-
-# MODEL PERFORMANSI
 with tab2:
 
-    st.subheader("📊 Classification Model Comparison")
+    st.markdown(
+        '<div class="section-title">📊 Classification Model Comparison</div>',
+        unsafe_allow_html=True
+    )
 
     # Notebook model sonuçları
     results = pd.DataFrame({
@@ -496,54 +522,51 @@ with tab2:
         "on the 30-sample test set."
     )
 
-    st.caption(
+    st.info(
         "Performance on unseen data may differ."
     )
 
-# PROJE HAKKINDA
+# ==========================================
+# 3. PROJE HAKKINDA
+# ==========================================
+
 with tab3:
 
-    st.subheader("🌱 Botanical Intelligence")
-
-    st.markdown("""
-    <div class="about-card">
-
-        This project combines botanical science and machine
-        learning to identify iris species using morphological
-        flower measurements.
-
-        <hr>
-
-        <b>🌸 Target Species</b>
-
-        <ul>
-            <li><i>Iris setosa</i></li>
-            <li><i>Iris versicolor</i></li>
-            <li><i>Iris virginica</i></li>
-        </ul>
-
-        <b>Dataset:</b> 147 samples<br>
-        <b>Training Samples:</b> 117<br>
-        <b>Test Samples:</b> 30<br>
-        <b>Features:</b> 4 morphological measurements<br>
-        <b>Algorithms:</b> 8 classification models<br>
-        <b>Selected Model:</b> MultinomialNB<br>
-        <b>Test Accuracy:</b> 100%<br>
-        <b>Macro F1 Score:</b> 100%
-
-    </div>
-    """, unsafe_allow_html=True)
-
     st.markdown(
-        "[UCI Iris Dataset]"
-        "(https://archive.ics.uci.edu/dataset/53/iris)"
+        '<div class="section-title">🌱 Botanical Intelligence</div>',
+        unsafe_allow_html=True
     )
+
+    # Düzeltilmiş proje açıklaması
+    st.markdown("""
+<div class="about-card">
+<p>This project combines botanical science and machine learning to identify iris species using morphological flower measurements.</p>
+<hr>
+<b>🌸 Target Species</b>
+<ul>
+<li><i>Iris setosa</i></li>
+<li><i>Iris versicolor</i></li>
+<li><i>Iris virginica</i></li>
+</ul>
+<hr>
+<b>Dataset:</b> 147 samples<br>
+<b>Training Samples:</b> 117<br>
+<b>Test Samples:</b> 30<br>
+<b>Features:</b> 4 morphological measurements<br>
+<b>Algorithms:</b> 8 classification models<br>
+<b>Selected Model:</b> MultinomialNB<br>
+<b>Test Accuracy:</b> 100%<br>
+<b>Macro F1 Score:</b> 100%<br>
+<hr>
+<a href="https://archive.ics.uci.edu/dataset/53/iris" target="_blank">UCI Iris Dataset</a>
+</div>
+""", unsafe_allow_html=True)
 
 # Alt bilgi
 st.markdown("""
 <div class="footer">
-    <div style="font-size:28px;">🌿</div>
-    <b>Önder Coşkun | Data Scientist</b><br>
-    Botanical Intelligence • Biology & Machine Learning
+<div style="font-size:28px;">🌿</div>
+<b>Önder Coşkun | Data Scientist</b><br>
+Botanical Intelligence • Biology & Machine Learning
 </div>
 """, unsafe_allow_html=True)
